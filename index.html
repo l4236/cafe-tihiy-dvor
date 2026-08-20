@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тихий двор — кафе с белорусским характером</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F3EC;
+    --bg-alt: #EFE8D8;
+    --card: #FFFFFF;
+    --ink: #241F1B;
+    --ink-muted: #6B6055;
+    --accent-red: #A32638;
+    --accent-green: #5C6B4E;
+    --gold: #D9A441;
+    --gold-light: #E8C77E;
+    --stew: #7A4B33;
+    --line: rgba(36,31,27,0.14);
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Manrope', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Unbounded', sans-serif; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-red); font-weight: 700; margin-bottom: 14px; display: block; }
+  :focus-visible { outline: 2px solid var(--accent-red); outline-offset: 3px; }
+
+  .ornament { height: 14px; opacity: 0.9;
+    background-image:
+      linear-gradient(45deg, var(--accent-red) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--accent-red) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--accent-red) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--accent-red) 75%);
+    background-size: 14px 14px;
+    background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+  }
+  .ornament.thin { height: 8px; background-size: 8px 8px; background-position: 0 0, 0 4px, 4px -4px, -4px 0px; opacity: 0.5; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(247,243,236,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: var(--max); margin: 0 auto; }
+  .brand { font-family:'Unbounded',sans-serif; font-size:1.1rem; font-weight:700; text-decoration:none; }
+  .nav-links { list-style:none; display:flex; gap:26px; margin:0; padding:0; }
+  .nav-links a { text-decoration:none; font-size:0.92rem; color: var(--ink-muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display:flex; align-items:center; gap:20px; }
+
+  .btn { display:inline-flex; align-items:center; gap:9px; padding: 13px 24px; border-radius: 999px; font-size:0.92rem; font-weight:700; text-decoration:none; transition: transform .15s ease, box-shadow .2s ease; border: none; cursor:pointer; }
+  .btn-primary { background: var(--accent-red); color: #fff; box-shadow: 0 6px 18px rgba(163,38,56,0.25); }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent-red); color: var(--accent-red); }
+  .btn-sm { padding: 9px 18px; font-size: 0.85rem; }
+  .plane { flex-shrink:0; }
+
+  .hero { padding: 64px 0 56px; }
+  .hero .wrap { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:48px; align-items:center; }
+  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 3.6rem); line-height: 1.06; margin: 8px 0 20px; }
+  .hero p.lead { color: var(--ink-muted); font-size: 1.08rem; max-width: 44ch; margin-bottom: 30px; }
+  .btn-row { display:flex; gap:14px; flex-wrap:wrap; }
+
+  .badge-wrap { display:flex; justify-content:center; }
+  .badge { position:relative; width: 240px; height:240px; border-radius:50%; background: var(--card); box-shadow: 0 20px 50px rgba(36,31,27,0.12); display:flex; align-items:center; justify-content:center; }
+  .badge::before { content:""; position:absolute; inset:-10px; border-radius:50%; border: 2px dashed var(--accent-red); opacity:0.4; }
+  .badge svg { width: 170px; height: 170px; }
+
+  section { padding: 80px 0; }
+  .section-head { max-width: 50ch; margin-bottom: 20px; }
+  .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .section-sub { color: var(--ink-muted); margin-top: 10px; font-size: 0.98rem; }
+
+  #about .about-body { max-width: 62ch; color: var(--ink-muted); font-size:1.02rem; margin-top: 8px; }
+  #about .about-body p + p { margin-top: 14px; }
+
+  .menu-layout { display:grid; grid-template-columns: 1.3fr 0.9fr; gap: 48px; margin-top: 40px; align-items:start; }
+  .menu-group + .menu-group { margin-top: 32px; }
+  .menu-group h3 { font-size: 1.02rem; font-weight: 700; color: var(--accent-green); margin-bottom: 6px; }
+  .menu-item { display:flex; align-items:baseline; gap:10px; padding: 13px 10px; border-radius: 10px; cursor: pointer; transition: background .2s ease; }
+  .menu-item:hover, .menu-item.active { background: var(--bg-alt); }
+  .menu-item.active .name { color: var(--accent-red); }
+  .menu-item .name { font-weight: 600; white-space:nowrap; }
+  .menu-item .leader { flex:1; border-bottom: 2px dotted rgba(107,96,85,0.35); margin-bottom: 5px; }
+  .menu-item .price { color: var(--ink-muted); font-weight:600; white-space:nowrap; font-size: 0.92rem; }
+
+  .menu-preview { position: sticky; top: 100px; display:flex; flex-direction:column; align-items:center; }
+  .preview-frame { width: 220px; height: 220px; border-radius: 50%; background: var(--card); box-shadow: 0 18px 44px rgba(36,31,27,0.12); display:flex; align-items:center; justify-content:center; }
+  .preview-icon { width: 150px; height: 150px; transition: opacity .18s ease, transform .18s ease; }
+  .preview-icon.swap { opacity: 0; transform: scale(.9); }
+  .preview-caption { margin-top: 16px; font-weight: 700; font-family:'Unbounded',sans-serif; font-size: 0.95rem; text-align:center; }
+
+  .visit-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; align-items:start; }
+  .visit-card { background: var(--card); border-radius: 16px; padding: 28px; box-shadow: 0 10px 30px rgba(36,31,27,0.06); }
+  .visit-card h3 { font-size:1.05rem; margin-bottom:12px; }
+  .visit-card p { color: var(--ink-muted); margin: 4px 0; }
+  .visit-card .big { color: var(--ink); font-size:1.3rem; font-family:'Unbounded',sans-serif; font-weight:600; }
+  .visit-card .btn { margin-top: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--ink-muted); font-size:0.88rem; }
+  .footer-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+
+  .reveal { opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity:1 !important; transform:none !important; }
+    .preview-icon { transition: none; }
+  }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .badge-wrap { order:-1; margin-bottom: 4px; }
+    .badge { width:180px; height:180px; }
+    .badge svg { width:130px; height:130px; }
+    .nav-links { display:none; }
+    .menu-layout { grid-template-columns: 1fr; }
+    .menu-preview { position:static; order:-1; margin-bottom: 16px; }
+    .visit-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-cup" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <path d="M52 68 h56 l-6 44 a14 14 0 0 1-14 12 H72 a14 14 0 0 1-14-12 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M108 80 c16 -2 18 22 2 24" fill="none" stroke="var(--accent-red)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M68 54 c-4 -6 4 -10 0 -16" stroke="var(--ink-muted)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M82 54 c-4 -6 4 -10 0 -16" stroke="var(--ink-muted)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-jug" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <path d="M68 46 h24 v14 h6 a10 10 0 0 1 10 10 v50 a12 12 0 0 1-12 12 H64 a12 12 0 0 1-12-12 V70 a10 10 0 0 1 10-10 h6 Z" fill="var(--accent-green)" stroke="var(--ink)" stroke-width="3"/>
+    <ellipse cx="72" cy="90" rx="6" ry="10" fill="#fff" opacity="0.25"/>
+  </symbol>
+  <symbol id="icon-glass-berries" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <path d="M58 54 h44 l-8 62 a6 6 0 0 1-6 5 H72 a6 6 0 0 1-6-5 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M62 90 h36 l-4 26 a6 6 0 0 1-6 5 H72 a6 6 0 0 1-6-5 Z" fill="var(--accent-red)" opacity="0.85"/>
+    <circle cx="70" cy="70" r="3" fill="var(--accent-red)"/>
+    <circle cx="88" cy="76" r="3" fill="var(--accent-red)"/>
+    <line x1="92" y1="46" x2="102" y2="60" stroke="var(--ink-muted)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-draniki" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <ellipse cx="80" cy="98" rx="46" ry="16" fill="var(--card)" stroke="var(--line)"/>
+    <ellipse cx="66" cy="90" rx="22" ry="9" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+    <ellipse cx="90" cy="94" rx="22" ry="9" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+    <ellipse cx="78" cy="98" rx="22" ry="9" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+    <ellipse cx="80" cy="88" rx="10" ry="6" fill="#fff" stroke="var(--line)"/>
+    <path d="M74 84 l3 4 M80 82 l3 4" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-machanka" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <ellipse cx="68" cy="98" rx="34" ry="26" fill="var(--stew)" stroke="var(--ink)" stroke-width="3"/>
+    <ellipse cx="68" cy="86" rx="30" ry="8" fill="#8a5a3d"/>
+    <path d="M108 80 a20 20 0 1 1 0 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <ellipse cx="112" cy="112" rx="14" ry="6" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+  </symbol>
+  <symbol id="icon-kolduny" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <ellipse cx="80" cy="100" rx="44" ry="15" fill="var(--card)" stroke="var(--line)"/>
+    <path d="M56 92 a10 8 0 1 0 20 0 a10 8 0 1 0 -20 0" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M76 96 a10 8 0 1 0 20 0 a10 8 0 1 0 -20 0" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M96 90 a10 8 0 1 0 20 0 a10 8 0 1 0 -20 0" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+  </symbol>
+  <symbol id="icon-babka" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <ellipse cx="80" cy="100" rx="42" ry="18" fill="var(--gold)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M50 96 q30 -16 60 0" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.5"/>
+    <path d="M52 102 q28 -14 56 0" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.5"/>
+  </symbol>
+  <symbol id="icon-syrniki" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <ellipse cx="80" cy="100" rx="40" ry="14" fill="var(--card)" stroke="var(--line)"/>
+    <circle cx="66" cy="92" r="16" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+    <circle cx="94" cy="92" r="16" fill="var(--gold-light)" stroke="var(--ink)" stroke-width="2"/>
+    <circle cx="80" cy="82" r="16" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+    <circle cx="74" cy="78" r="3" fill="var(--accent-red)"/>
+    <circle cx="86" cy="80" r="3" fill="var(--accent-red)"/>
+  </symbol>
+  <symbol id="icon-sharlotka" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="70" fill="var(--bg-alt)"/>
+    <ellipse cx="80" cy="100" rx="42" ry="14" fill="var(--card)" stroke="var(--line)"/>
+    <path d="M50 96 L80 60 L110 96 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M62 88 q6 -10 12 0 M74 84 q6 -10 12 0 M86 88 q6 -10 12 0" fill="none" stroke="var(--card)" stroke-width="2"/>
+  </symbol>
+</svg>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top">Тихий двор</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#visit">Как добраться</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="https://t.me/kamkae" target="_blank" rel="noopener">
+        <svg class="plane" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M21 3 3 10.5l7 2.5m11-10L13 21l-3-8m11-10L10 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Telegram
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Кафе · белорусская кухня и кофе</span>
+        <h1>Тихий двор</h1>
+        <p class="lead">Драники, мачанка и хороший кофе на одном столе — светлое кафе в двух шагах от дома.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://t.me/kamkae" target="_blank" rel="noopener">
+            <svg class="plane" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 3 3 10.5l7 2.5m11-10L13 21l-3-8m11-10L10 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Написать в Telegram
+          </a>
+          <a class="btn btn-ghost" href="#menu">Посмотреть меню</a>
+        </div>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge">
+          <svg viewBox="0 0 160 160"><use href="#icon-draniki"></use></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament"></div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Меню</span>
+        <h2>Белорусский стол и кофе</h2>
+        <p class="section-sub">Наведи курсор или коснись блюда — справа появится, как оно выглядит.</p>
+      </div>
+      <div class="menu-layout reveal">
+        <div class="menu-columns">
+          <div class="menu-group">
+            <h3>Кофе и напитки</h3>
+            <div class="menu-item active" data-icon="icon-cup"><span class="name">Капучино</span><span class="leader"></span><span class="price">4.50 руб.</span></div>
+            <div class="menu-item" data-icon="icon-cup"><span class="name">Раф с сиропом чабреца</span><span class="leader"></span><span class="price">5.80 руб.</span></div>
+            <div class="menu-item" data-icon="icon-jug"><span class="name">Квас домашний</span><span class="leader"></span><span class="price">3.00 руб.</span></div>
+            <div class="menu-item" data-icon="icon-glass-berries"><span class="name">Клюквенный морс</span><span class="leader"></span><span class="price">3.50 руб.</span></div>
+          </div>
+          <div class="menu-group">
+            <h3>Драники и горячее</h3>
+            <div class="menu-item" data-icon="icon-draniki"><span class="name">Драники со сметаной</span><span class="leader"></span><span class="price">7.90 руб.</span></div>
+            <div class="menu-item" data-icon="icon-machanka"><span class="name">Мачанка с блинами</span><span class="leader"></span><span class="price">9.50 руб.</span></div>
+            <div class="menu-item" data-icon="icon-kolduny"><span class="name">Колдуны с мясом</span><span class="leader"></span><span class="price">8.90 руб.</span></div>
+            <div class="menu-item" data-icon="icon-babka"><span class="name">Бабка картофельная</span><span class="leader"></span><span class="price">6.50 руб.</span></div>
+          </div>
+          <div class="menu-group">
+            <h3>Десерты</h3>
+            <div class="menu-item" data-icon="icon-syrniki"><span class="name">Сырники с ягодным соусом</span><span class="leader"></span><span class="price">6.50 руб.</span></div>
+            <div class="menu-item" data-icon="icon-sharlotka"><span class="name">Яблочная шарлотка</span><span class="leader"></span><span class="price">5.90 руб.</span></div>
+          </div>
+        </div>
+        <div class="menu-preview">
+          <div class="preview-frame">
+            <svg class="preview-icon" id="previewIcon" viewBox="0 0 160 160"><use href="#icon-cup"></use></svg>
+          </div>
+          <p class="preview-caption" id="previewCaption">Капучино</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">О нас</span>
+        <h2>Домашняя кухня и хороший кофе рядом</h2>
+      </div>
+      <div class="about-body reveal">
+        <p>Мы готовим так, как готовят дома: драники жарим прямо на заказ, мачанку томим часами, а кофе варим на профессиональной машине — никаких компромиссов ни в одном, ни в другом.</p>
+        <p>«Тихий двор» — место, куда заходят и на быстрый капучино с собой, и на неспешный обед всей семьёй.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament thin"></div>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Как добраться</span>
+        <h2>Заходите</h2>
+      </div>
+      <div class="visit-grid reveal">
+        <div class="visit-card">
+          <h3>Режим работы</h3>
+          <p class="big">08:00 – 21:00</p>
+          <p>Без выходных</p>
+        </div>
+        <div class="visit-card">
+          <h3>Адрес и связь</h3>
+          <p class="big">ул. Тихая, 9</p>
+          <p>+375 29 000-00-00</p>
+          <a class="btn btn-primary btn-sm" href="https://t.me/kamkae" target="_blank" rel="noopener">
+            <svg class="plane" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 3 3 10.5l7 2.5m11-10L13 21l-3-8m11-10L10 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Забронировать столик
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© Тихий двор, кафе</span>
+    <span>ул. Тихая, 9 · 08:00–21:00 · Telegram: @kamkae</span>
+  </div>
+</footer>
+
+<script>
+  var previewIcon = document.getElementById('previewIcon');
+  var previewUse = previewIcon.querySelector('use');
+  var previewCaption = document.getElementById('previewCaption');
+  var menuItems = document.querySelectorAll('.menu-item');
+
+  function setPreview(el) {
+    var icon = el.getAttribute('data-icon');
+    var name = el.querySelector('.name').textContent;
+    previewIcon.classList.add('swap');
+    setTimeout(function () {
+      previewUse.setAttribute('href', '#' + icon);
+      previewCaption.textContent = name;
+      previewIcon.classList.remove('swap');
+    }, 160);
+    menuItems.forEach(function (i) { i.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  menuItems.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { setPreview(el); });
+    el.addEventListener('click', function () { setPreview(el); });
+  });
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    reveals.forEach(function (i) { io.observe(i); });
+  } else {
+    reveals.forEach(function (i) { i.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
